@@ -16,7 +16,15 @@ public enum NDIFrameType {
      * to have new settings, for instance the web URL has changed or the device is now
      * a PTZ camera.
      */
-    STATUS_CHANGE(100);
+    STATUS_CHANGE(100),
+
+    /**
+     * Indicates that the source has changed.
+     * This will be returned from {@link NDIReceiver#receiveCapture} when the source that the
+     * receiver is connected to has changed. Added in the NDI SDK 6.x
+     * ({@code NDIlib_frame_type_source_change}). The frame carries no data.
+     */
+    SOURCE_CHANGE(101);
 
     final int id;
 
@@ -39,6 +47,7 @@ public enum NDIFrameType {
             case 3: return METADATA;
             case 4: return ERROR;
             case 100: return STATUS_CHANGE;
+            case 101: return SOURCE_CHANGE;
             default: throw new IllegalArgumentException("Unknown frame type id: " + id);
         }
     }
